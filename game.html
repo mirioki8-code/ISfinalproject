@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+        <meta name="description" content="" />
+        <meta name="author" content="" />
+        <title>Explore the World</title>
+        <link rel="icon" type="image/x-icon" href="assets/favicon.ico" />
+        <!-- Font Awesome icons (free version)-->
+        <script src="https://use.fontawesome.com/releases/v6.3.0/js/all.js" crossorigin="anonymous"></script>
+        <!-- Google fonts-->
+        <link href="https://fonts.googleapis.com/css?family=Lora:400,700,400italic,700italic" rel="stylesheet" type="text/css" />
+        <link href="https://fonts.googleapis.com/css?family=Open+Sans:300italic,400italic,600italic,700italic,800italic,400,300,600,700,800" rel="stylesheet" type="text/css" />
+        <!-- Core theme CSS (includes Bootstrap)-->
+        <link href="css/styles.css" rel="stylesheet" />
+        <style>
+            .explore-game {
+                background: #f7f4ef;
+                padding: 2.5rem 1rem 3rem;
+                text-align: center;
+            }
+
+            .explore-game h2 {
+                margin-bottom: 1.25rem;
+                font-family: "Open Sans", sans-serif;
+                font-size: clamp(1.5rem, 3vw, 2.25rem);
+                color: #1d3557;
+            }
+
+            .explore-button {
+                border: 0;
+                border-radius: 999px;
+                padding: 0.9rem 1.5rem;
+                background: #d84a3a;
+                color: #fff;
+                font-family: "Open Sans", sans-serif;
+                font-weight: 700;
+                box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+            }
+
+            .explore-button:hover,
+            .explore-button:focus {
+                background: #b93225;
+                color: #fff;
+            }
+
+            .map-wrap {
+                position: relative;
+                width: min(1200px, 100%);
+                margin: 2rem auto 0;
+                aspect-ratio: 1200 / 715;
+            }
+
+            header.masthead .post-heading {
+                width: 100%;
+                text-align: center;
+            }
+
+            .world-map {
+                display: block;
+                width: 100%;
+                height: 100%;
+            }
+
+            .destination-modal {
+                position: fixed;
+                inset: 0;
+                display: none;
+                align-items: center;
+                justify-content: center;
+                padding: 1rem;
+                background: rgba(20, 32, 45, 0.58);
+                z-index: 1000;
+            }
+
+            .destination-modal.visible {
+                display: flex;
+            }
+
+            .destination-card {
+                width: min(420px, 100%);
+                border-radius: 18px;
+                background: #fff;
+                padding: 2rem;
+                text-align: center;
+                box-shadow: 0 20px 55px rgba(0, 0, 0, 0.35);
+                position: relative;
+            }
+
+            .destination-card h3 {
+                margin: 0 0 0.65rem;
+                color: #1d3557;
+                font-family: "Open Sans", sans-serif;
+            }
+
+            .destination-card p {
+                margin: 0;
+                font-size: 1.1rem;
+            }
+
+            .close-modal {
+                position: absolute;
+                right: 12px;
+                top: 8px;
+                border: 0;
+                background: transparent;
+                font-size: 1.8rem;
+                line-height: 1;
+                color: #52606d;
+            }
+
+            @media (max-width: 576px) {
+                .explore-game {
+                    padding-inline: 0.5rem;
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <!-- Navigation-->
+        <nav class="navbar navbar-expand-lg navbar-light" id="mainNav">
+            <div class="container px-4 px-lg-5">
+                <a class="navbar-brand" href="index.html">Miriam's Page</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarResponsive" aria-controls="navbarResponsive" aria-expanded="false" aria-label="Toggle navigation">
+                    Menu
+                    <i class="fas fa-bars"></i>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarResponsive">
+                    <ul class="navbar-nav ms-auto py-4 py-lg-0">
+                        <li class="nav-item"><a class="nav-link px-lg-3 py-3 py-lg-4" href="index.html">Home</a></li>
+                        <li class="nav-item"><a class="nav-link px-lg-3 py-3 py-lg-4" href="scratch.html">Health Care Leadership</a></li>
+                        <li class="nav-item"><a class="nav-link px-lg-3 py-3 py-lg-4" href="game.html">Where will I go next?</a></li>
+                        <li class="nav-item"><a class="nav-link px-lg-3 py-3 py-lg-4" href="resume.html">Resume</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+        <!-- Page Header-->
+        <header class="masthead" style="background-image: url('assets/img/post-bg.jpg')">
+            <div class="container position-relative px-4 px-lg-5">
+                <div class="row gx-4 gx-lg-5 justify-content-center">
+                    <div class="col-md-10 col-lg-8 col-xl-7">
+                        <div class="post-heading">
+                            <h1>Explore the World</h1>
+                            <h2 class="subheading">Discover your next destination</h2>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+        <main class="explore-game">
+            <section aria-labelledby="travel-leadership-heading">
+                <h2 id="travel-leadership-heading">Travel and Health Care Leadership</h2>
+                <p>Travel is another opportunity to develop Health Care Leadership skills. Play this game to see where you could go next.</p>
+            </section>
+            <h2>Click here to see where to explore next</h2>
+            <button class="explore-button" id="exploreButton" type="button">Choose a destination</button>
+
+            <div class="map-wrap" id="mapWrap">
+                <img class="world-map" src="assets/img/world-map.gif" alt="World map" />
+            </div>
+        </main>
+
+        <div class="destination-modal" id="destinationModal" role="dialog" aria-modal="true" aria-labelledby="countryName">
+            <div class="destination-card">
+                <button class="close-modal" id="closeModal" type="button" aria-label="Close">&times;</button>
+                <h3 id="countryName"></h3>
+                <p><strong id="distanceMiles"></strong> miles from Provo, Utah</p>
+            </div>
+        </div>
+
+        <script>
+            const destinations = [
+                { country: "United States", lat: 39.5, lon: -98.35 },
+                { country: "Canada", lat: 56.1304, lon: -106.3468 },
+                { country: "Mexico", lat: 23.6345, lon: -102.5528 },
+                { country: "Brazil", lat: -14.235, lon: -51.9253 },
+                { country: "Argentina", lat: -38.4161, lon: -63.6167 },
+                { country: "Chile", lat: -35.6751, lon: -71.543 },
+                { country: "Colombia", lat: 4.5709, lon: -74.2973 },
+                { country: "Peru", lat: -9.19, lon: -75.0152 },
+                { country: "United Kingdom", lat: 55.3781, lon: -3.436 },
+                { country: "France", lat: 46.2276, lon: 2.2137 },
+                { country: "Spain", lat: 40.4637, lon: -3.7492 },
+                { country: "Germany", lat: 51.1657, lon: 10.4515 },
+                { country: "Italy", lat: 41.8719, lon: 12.5674 },
+                { country: "Greece", lat: 39.0742, lon: 21.8243 },
+                { country: "Norway", lat: 60.472, lon: 8.4689 },
+                { country: "Sweden", lat: 60.1282, lon: 18.6435 },
+                { country: "Poland", lat: 51.9194, lon: 19.1451 },
+                { country: "Ukraine", lat: 48.3794, lon: 31.1656 },
+                { country: "Turkey", lat: 38.9637, lon: 35.2433 },
+                { country: "Morocco", lat: 31.7917, lon: -7.0926 },
+                { country: "Egypt", lat: 26.8206, lon: 30.8025 },
+                { country: "Kenya", lat: -0.0236, lon: 37.9062 },
+                { country: "South Africa", lat: -30.5595, lon: 22.9375 },
+                { country: "Nigeria", lat: 9.082, lon: 8.6753 },
+                { country: "Saudi Arabia", lat: 23.8859, lon: 45.0792 },
+                { country: "India", lat: 20.5937, lon: 78.9629 },
+                { country: "China", lat: 35.8617, lon: 104.1954 },
+                { country: "Japan", lat: 36.2048, lon: 138.2529 },
+                { country: "Thailand", lat: 15.8700, lon: 100.9925 },
+                { country: "Indonesia", lat: -0.7893, lon: 113.9213 },
+                { country: "Australia", lat: -25.2744, lon: 133.7751 },
+                { country: "New Zealand", lat: -40.9006, lon: 174.886 }
+            ];
+
+            const provo = { lat: 40.2338, lon: -111.6585 };
+            const button = document.getElementById("exploreButton");
+            const modal = document.getElementById("destinationModal");
+            const countryName = document.getElementById("countryName");
+            const distanceMiles = document.getElementById("distanceMiles");
+            const closeModal = document.getElementById("closeModal");
+
+            function haversineMiles(origin, destination) {
+                const toRadians = degrees => degrees * Math.PI / 180;
+                const earthRadiusMiles = 3958.8;
+                const latDifference = toRadians(destination.lat - origin.lat);
+                const lonDifference = toRadians(destination.lon - origin.lon);
+                const originLat = toRadians(origin.lat);
+                const destinationLat = toRadians(destination.lat);
+                const a = Math.sin(latDifference / 2) ** 2 +
+                    Math.cos(originLat) * Math.cos(destinationLat) *
+                    Math.sin(lonDifference / 2) ** 2;
+                return 2 * earthRadiusMiles * Math.asin(Math.sqrt(a));
+            }
+
+            button.addEventListener("click", () => {
+                const destination = destinations[Math.floor(Math.random() * destinations.length)];
+                countryName.textContent = destination.country;
+                distanceMiles.textContent = Math.round(haversineMiles(provo, destination)).toLocaleString();
+                modal.classList.add("visible");
+            });
+
+            function hideModal() {
+                modal.classList.remove("visible");
+                closeModal.blur();
+                button.focus();
+            }
+
+            closeModal.addEventListener("click", hideModal);
+            modal.addEventListener("click", event => {
+                if (event.target === modal) hideModal();
+            });
+            document.addEventListener("keydown", event => {
+                if (event.key === "Escape" && modal.classList.contains("visible")) hideModal();
+            });
+        </script>
+    </body>
+</html>
